@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,8 +27,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.compose.ToDoPalTheme
+import com.example.todopal.ui.theme.Shapes
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,13 +48,8 @@ class MainActivity : ComponentActivity() {
 fun ToDoPalUI(modifier:Modifier = Modifier){
     Scaffold(
     ) {innerPadding ->
-        LazyColumn(modifier = Modifier.padding(innerPadding)) {
-            item {
-//
-            }
-        }
+        InputScreen(modifier.padding(innerPadding))
     }
-    InputScreen(modifier.padding())
 }
 
 
@@ -60,70 +58,103 @@ fun InputScreen(modifier:Modifier = Modifier){
 
     var textFieldValue by remember { mutableStateOf("") }
     var descriptionFieldValue by remember {mutableStateOf("")}
-    Column(
-        modifier = modifier.fillMaxSize().padding(15.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceEvenly
-    ) {
-        Row(modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceAround
-        ) {
-            Text(
-                text = "Task: "
-            )
-            TextFieldArea(
-                value = textFieldValue,
-                onValueChange = {
-                    textFieldValue = it
-                },
-                singleLine = true,
-                label = "Enter the task in short",
-                modifier = Modifier.weight(1f)
-            )
-        }
-        Spacer(Modifier.size(40.dp))
+    Column {
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceAround
+            modifier
+                .fillMaxWidth()
+                .padding(5.dp),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.Top
         ) {
-            Text(
-                text = "Importance"
-            )
             Button(
-                onClick = {}
+                onClick = {},
+                shape = Shapes.small
             ) {
-
+                Text(
+                    text = stringResource(R.string.close)
+                )
             }
-            Button(
-                onClick = {}
-            ) { }
-            Button(
-                onClick = {}
-            ) { }
         }
-        Spacer(Modifier.size(40.dp))
-
-        Row() {
-            TextFieldArea(
-                value = descriptionFieldValue,
-                onValueChange = {
-                    descriptionFieldValue = it
-                },
-                label = "Enter the description ",
-                singleLine = false,
-                modifier = Modifier.weight(1f)
-            )
-        }
-
-        Spacer(Modifier.size(70.dp))
-
-        Row() {
-            Button(
-                onClick = {}
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(15.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Top
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceAround
             ) {
-                Text("✓")
+                Text(
+                    text = stringResource(R.string.task)
+                )
+                TextFieldArea(
+                    value = textFieldValue,
+                    onValueChange = {
+                        textFieldValue = it
+                    },
+                    singleLine = true,
+                    label = stringResource(R.string.task_label),
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Spacer(Modifier.size(40.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceAround
+            ) {
+                Text(
+                    text = stringResource(R.string.importance)
+                )
+                Button(
+                    onClick = {}
+                ) {
+                    Text(
+                        text = stringResource(R.string.low)
+                    )
+                }
+                Button(
+                    onClick = {}
+                ) {
+                    Text(
+                        text = stringResource(R.string.moderate)
+                    )
+                }
+                Button(
+                    onClick = {}
+                ) {
+                    Text(
+                        text = stringResource(R.string.high)
+                    )
+                }
+            }
+            Spacer(Modifier.size(40.dp))
+
+            Row() {
+                TextFieldArea(
+                    value = descriptionFieldValue,
+                    onValueChange = {
+                        descriptionFieldValue = it
+                    },
+                    label = stringResource(R.string.description_label),
+                    singleLine = false,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Spacer(Modifier.size(70.dp))
+
+            Row() {
+                Button(
+                    onClick = {}
+                ) {
+                    Text(
+                        text = stringResource(R.string.checkmark)
+                    )
+                }
             }
         }
     }
@@ -155,7 +186,9 @@ fun TextFieldArea(value: String, onValueChange: (String)-> Unit,singleLine: Bool
 fun TopAppBar(modifier:Modifier = Modifier){
     CenterAlignedTopAppBar(
         title = {
-            Text("To-Do Pal")
+            Text(
+                text  = stringResource(R.string.app_name)
+            )
         }
     )
 }

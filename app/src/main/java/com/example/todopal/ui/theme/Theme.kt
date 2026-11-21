@@ -13,6 +13,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import com.example.todopal.ui.theme.Shapes
 import com.example.todopal.ui.theme.Typography
 
 private val lightScheme = lightColorScheme(
@@ -275,6 +276,7 @@ fun ToDoPalTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = Shapes,
         content = content
     )
 }

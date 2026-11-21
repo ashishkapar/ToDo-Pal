@@ -3,6 +3,19 @@
 
 
 
+    <string name="close">✖</string>
+    <string name="task">Task</string>
+    <string name="task_label">Enter Task in Short</string>
+
+    <string name="importance">Urgency</string>
+    <string name="low">low</string>
+    <string name="moderate">mid</string>
+    <string name="high">high</string>
+
+    <string name ="description_label">Enter the description</string>
+
+    <string name ="checkmark">✓</string>
+
 
 
 
